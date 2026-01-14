@@ -1,2 +1,2 @@
-- Fai as mensaxes en "galego"
+- Mensajes en castellano
 - Escribe sempre un mensaxe curto e logo uma descripción máis extensa
