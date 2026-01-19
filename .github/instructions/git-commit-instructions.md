@@ -1,3 +1,2 @@
-- Solo en español
-- Descripciones significativas
-- que incluya la fecha
+- Fai as mensaxes en "galego"
+- Escribe sempre un mensaxe curto e logo uma descripción máis extensa
