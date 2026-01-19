@@ -1,158 +1,174 @@
 ---
 agent: 'agent'
-description: 'Create a new implementation plan file for new features, refactoring existing code or upgrading packages, design, architecture or infrastructure.'
+description: 'Crea un nuevo plan de implementación para nuevas características, refactorización de código existente o actualización de paquetes, diseño, arquitectura o infraestructura.'
 tools: ['changes', 'search/codebase', 'edit/editFiles', 'extensions', 'fetch', 'githubRepo', 'openSimpleBrowser', 'problems', 'runTasks', 'search', 'search/searchResults', 'runCommands/terminalLastCommand', 'runCommands/terminalSelection', 'testFailure', 'usages', 'vscodeAPI']
 ---
-# Create Implementation Plan
+# Crear Plan de Implementación
 
-## Primary Directive
+## Directiva Principal
 
-Your goal is to create a new implementation plan file for `${input:PlanPurpose}`. Your output must be machine-readable, deterministic, and structured for autonomous execution by other AI systems or humans.
-Use "Galego" languaje to redact the plan
+Tu objetivo es crear un nuevo plan de implementación para `${input:PlanPurpose}`. Tu salida debe ser legible por máquina, determinista y estructurada para la ejecución autónoma por otros sistemas de IA o humanos.
+Usa el idioma "Español" para redactar el plan.
 
-## Execution Context
+## Contexto de Ejecución
 
-This prompt is designed for AI-to-AI communication and automated processing. All instructions must be interpreted literally and executed systematically without human interpretation or clarification.
+Este prompt está diseñado para la comunicación de IA a IA y el procesamiento automatizado. Todas las instrucciones deben ser interpretadas literalmente y ejecutadas sistemáticamente sin interpretación o clarificación humana.
 
-## Core Requirements
+## Requisitos Fundamentales
 
-- Generate implementation plans that are fully executable by AI agents or humans
-- Use deterministic language with zero ambiguity
-- Structure all content for automated parsing and execution
-- Ensure complete self-containment with no external dependencies for understanding
+- Generar planes de implementación que sean completamente ejecutables por agentes de IA o humanos.
+- El plan debe ser sencillo, con una o dos tareas por "orden" para que cualquiera pueda empezar.
+- Generar commits significativos.
+- Usar emojis de vez en cuando, pero sin excesos.
+- La documentación debe ser útil y visual.
+- Usa un lenguaje determinista con cero ambigüedad.
+- Estructura todo el contenido para el análisis y la ejecución automatizados.
+- Asegura un autocontenido completo sin dependencias externas para su comprensión.
 
-## Plan Structure Requirements
+## Requisitos de Estructura del Plan
 
-Plans must consist of discrete, atomic phases containing executable tasks. Each phase must be independently processable by AI agents or humans without cross-phase dependencies unless explicitly declared.
+La estructura tiene que ser simple.
 
-## Phase Architecture
+## Arquitectura de Fases
 
-- Each phase must have measurable completion criteria
-- Tasks within phases must be executable in parallel unless dependencies are specified
-- All task descriptions must include specific file paths, function names, and exact implementation details
-- No task should require human interpretation or decision-making
+- Cada fase debe tener criterios de finalización medibles.
+- Las tareas dentro de las fases deben ser ejecutables en paralelo a menos que se especifiquen dependencias.
+- Todas las descripciones de tareas deben incluir rutas de archivo específicas, nombres de funciones y detalles exactos de implementación.
+- Ninguna tarea debe requerir interpretación o toma de decisiones humanas.
 
-## AI-Optimized Implementation Standards
+## Estándares de Implementación Optimizados para IA
 
-- Use explicit, unambiguous language with zero interpretation required
-- Structure all content as machine-parseable formats (tables, lists, structured data)
-- Include specific file paths, line numbers, and exact code references where applicable
-- Define all variables, constants, and configuration values explicitly
-- Provide complete context within each task description
-- Use standardized prefixes for all identifiers (REQ-, TASK-, etc.)
-- Include validation criteria that can be automatically verified
+- Usa un lenguaje explícito e inequívoco que no requiera interpretación.
+- Estructura todo el contenido en formatos analizables por máquina (tablas, listas, datos estructurados).
+- Incluye rutas de archivo específicas, números de línea y referencias exactas de código cuando sea aplicable.
+- Define todas las variables, constantes y valores de configuración explícitamente.
+- Proporciona un contexto completo dentro de cada descripción de tarea.
+- Usa prefijos estandarizados para todos los identificadores (REQ-, TASK-, etc.).
+- Incluye criterios de validación que se puedan verificar automáticamente.
 
-## Output File Specifications
+## Especificaciones del Archivo de Salida
 
-- Save implementation plan files in `/plan/` directory
-- Use naming convention: `[purpose]-[component]-[version].md`
-- Purpose prefixes: `upgrade|refactor|feature|data|infrastructure|process|architecture|design`
-- Example: `upgrade-system-command-4.md`, `feature-auth-module-1.md`
-- File must be valid Markdown with proper front matter structure
+- Guarda los archivos del plan de implementación en el directorio `/plan/`.
+- Usa la convención de nomenclatura: `[proposito]-[componente]-[version].md`.
+- Prefijos de propósito: `actualizar|refactorizar|caracteristica|datos|infraestructura|proceso|arquitectura|diseño`.
+- Ejemplo: `actualizar-comando-sistema-4.md`, `caracteristica-modulo-auth-1.md`.
+- El archivo debe ser un Markdown válido con una estructura de front matter adecuada.
 
-## Mandatory Template Structure
+## Estructura de Plantilla Obligatoria
 
-All implementation plans must strictly adhere to the following template. Each section is required and must be populated with specific, actionable content. AI agents must validate template compliance before execution.
+Todos los planes de implementación deben cumplir estrictamente con la siguiente plantilla. Cada sección es obligatoria y debe ser poblada con contenido específico y procesable. Los agentes de IA deben validar el cumplimiento de la plantilla antes de la ejecución.
 
-## Template Validation Rules
+## Reglas de Validación de Plantilla
 
-- All front matter fields must be present and properly formatted
-- All section headers must match exactly (case-sensitive)
-- All identifier prefixes must follow the specified format
-- Tables must include all required columns
-- No placeholder text may remain in the final output
+- Todos los campos del front matter deben estar presentes y formateados correctamente.
+- Todos los encabezados de sección deben coincidir exactamente (sensible a mayúsculas).
+- Todos los prefijos de identificador deben seguir el formato especificado.
+- Las tablas deben incluir todas las columnas requeridas.
+- No puede quedar texto de marcador de posición en la salida final.
 
-## Status
+## Estado
 
-The status of the implementation plan must be clearly defined in the front matter and must reflect the current state of the plan. The status can be one of the following (status_color in brackets): `Completed` (bright green badge), `In progress` (yellow badge), `Planned` (blue badge), `Deprecated` (red badge), or `On Hold` (orange badge). It should also be displayed as a badge in the introduction section.
+El estado del plan de implementación debe estar claramente definido en el front matter y debe reflejar el estado actual del plan. El estado puede ser uno de los siguientes (color de la insignia entre paréntesis): `Completado` (insignia verde brillante), `En progreso` (insignia amarilla), `Planeado` (insignia azul), `Obsoleto` (insignia roja), o `En espera` (insignia naranja). También debe mostrarse como una insignia en la sección de introducción.
 
 ```md
 ---
-goal: [Concise Title Describing the Package Implementation Plan's Goal]
-version: [Optional: e.g., 1.0, Date]
-date_created: [YYYY-MM-DD]
-last_updated: [Optional: YYYY-MM-DD]
-owner: [Optional: Team/Individual responsible for this spec]
-status: 'Completed'|'In progress'|'Planned'|'Deprecated'|'On Hold'
-tags: [Optional: List of relevant tags or categories, e.g., `feature`, `upgrade`, `chore`, `architecture`, `migration`, `bug` etc]
+objetivo: [Título conciso que describe el objetivo del plan de implementación del paquete]
+version: [Opcional: ej., 1.0, Fecha]
+fecha_creacion: [AAAA-MM-DD]
+ultima_actualizacion: [Opcional: AAAA-MM-DD]
+propietario: [Opcional: Equipo/Individuo responsable de esta especificación]
+estado: 'Completado'|'En progreso'|'Planeado'|'Obsoleto'|'En espera'
+etiquetas: [Opcional: Lista de etiquetas o categorías relevantes, ej., `caracteristica`, `actualizacion`, `tarea`, `arquitectura`, `migracion`, `error`, etc.]
 ---
 
-# Introduction
+# Introducción
 
-![Status: <status>](https://img.shields.io/badge/status-<status>-<status_color>)
+![Estado: <estado>](https://img.shields.io/badge/estado-<estado>-<color_estado>)
 
-[A short concise introduction to the plan and the goal it is intended to achieve.]
+[Una introducción corta y concisa al plan y al objetivo que se pretende alcanzar.]
 
-## 1. Requirements & Constraints
+## 1. Requisitos y Restricciones
 
-[Explicitly list all requirements & constraints that affect the plan and constrain how it is implemented. Use bullet points or tables for clarity.]
+[Enumera explícitamente todos los requisitos y restricciones que afectan al plan y limitan cómo se implementa. Usa viñetas o tablas para mayor claridad.]
 
-- **REQ-001**: Requirement 1
-- **SEC-001**: Security Requirement 1
-- **[3 LETTERS]-001**: Other Requirement 1
-- **CON-001**: Constraint 1
-- **GUD-001**: Guideline 1
-- **PAT-001**: Pattern to follow 1
+- **REQ-001**: Requisito 1
+- **SEC-001**: Requisito de Seguridad 1
+- **[3 LETRAS]-001**: Otro Requisito 1
+- **CON-001**: Restricción 1
+- **GUD-001**: Directriz 1
+- **PAT-001**: Patrón a seguir 1
 
-## 2. Implementation Steps
+## 2. Pasos de Implementación
 
-### Implementation Phase 1
+### Fase de Implementación 1
 
-- GOAL-001: [Describe the goal of this phase, e.g., "Implement feature X", "Refactor module Y", etc.]
+- OBJETIVO-001: [Describe el objetivo de esta fase, ej., "Implementar la característica X" ✨, "Refactorizar el módulo Y" 🔧, etc.]
 
-| Task | Description | Completed | Date |
+| Tarea | Descripción | Completado | Fecha |
 |------|-------------|-----------|------|
-| TASK-001 | Description of task 1 | ✅ | 2025-04-25 |
-| TASK-002 | Description of task 2 | |  |
-| TASK-003 | Description of task 3 | |  |
+| TAREA-001 | Descripción de la tarea 1 | ✅ | 2025-04-25 |
+| TAREA-002 | Descripción de la tarea 2 | |  |
 
-### Implementation Phase 2
+### Fase de Implementación 2
 
-- GOAL-002: [Describe the goal of this phase, e.g., "Implement feature X", "Refactor module Y", etc.]
+- OBJETIVO-002: [Describe el objetivo de esta fase, ej., "Implementar la característica X" ✨, "Refactorizar el módulo Y" 🔧, etc.]
 
-| Task | Description | Completed | Date |
+| Tarea | Descripción | Completado | Fecha |
 |------|-------------|-----------|------|
-| TASK-004 | Description of task 4 | |  |
-| TASK-005 | Description of task 5 | |  |
-| TASK-006 | Description of task 6 | |  |
+| TAREA-003 | Descripción de la tarea 3 | |  |
+| TAREA-004 | Descripción de la tarea 4 | |  |
 
-## 3. Alternatives
+## 3. Alternativas
 
-[A bullet point list of any alternative approaches that were considered and why they were not chosen. This helps to provide context and rationale for the chosen approach.]
+[Una lista de viñetas de cualquier enfoque alternativo que se consideró y por qué no se eligió. Esto ayuda a proporcionar contexto y justificación para el enfoque elegido.]
 
-- **ALT-001**: Alternative approach 1
-- **ALT-002**: Alternative approach 2
+- **ALT-001**: Enfoque alternativo 1
+- **ALT-002**: Enfoque alternativo 2
 
-## 4. Dependencies
+## 4. Dependencias
 
-[List any dependencies that need to be addressed, such as libraries, frameworks, or other components that the plan relies on.]
+[Enumera cualquier dependencia que deba abordarse, como bibliotecas, frameworks u otros componentes en los que se basa el plan.]
 
-- **DEP-001**: Dependency 1
-- **DEP-002**: Dependency 2
+- **DEP-001**: Dependencia 1
+- **DEP-002**: Dependencia 2
 
-## 5. Files
+## 5. Archivos
 
-[List the files that will be affected by the feature or refactoring task.]
+[Enumera los archivos que se verán afectados por la tarea de característica o refactorización.]
 
-- **FILE-001**: Description of file 1
-- **FILE-002**: Description of file 2
+- **ARCHIVO-001**: Descripción del archivo 1
+- **ARCHIVO-002**: Descripción del archivo 2
 
-## 6. Testing
+## 6. Pruebas
 
-[List the tests that need to be implemented to verify the feature or refactoring task.]
+[Enumera las pruebas que deben implementarse para verificar la tarea de característica o refactorización.]
 
-- **TEST-001**: Description of test 1
-- **TEST-002**: Description of test 2
+- **PRUEBA-001**: Descripción de la prueba 1
+- **PRUEBA-002**: Descripción de la prueba 2
 
-## 7. Risks & Assumptions
+## 7. Riesgos y Supuestos
 
-[List any risks or assumptions related to the implementation of the plan.]
+[Enumera cualquier riesgo o supuesto relacionado con la implementación del plan.]
 
-- **RISK-001**: Risk 1
-- **ASSUMPTION-001**: Assumption 1
+- **RIESGO-001**: Riesgo 1
+- **SUPUESTO-001**: Supuesto 1
 
-## 8. Related Specifications / Further Reading
+## 8. Commits
 
-[Link to related spec 1]
-[Link to relevant external documentation]
+Se deben generar commits significativos que sigan las siguientes directrices:
+- Deben estar en español.
+- Deben tener un mensaje corto y descriptivo.
+- Deben incluir un cuerpo con una descripción más detallada de los cambios.
+- Deben hacer referencia a la tarea o issue correspondiente.
+
+## 9. Documentación
+
+La documentación debe ser:
+- **Útil**: Debe proporcionar información clara y concisa.
+- **Visual**: Debe incluir diagramas, capturas de pantalla u otros elementos visuales para facilitar la comprensión. 🖼️
+
+## 10. Lecturas Adicionales / Especificaciones Relacionadas
+
+[Enlace a la especificación relacionada 1]
+[Enlace a la documentación externa relevante]
 ```
