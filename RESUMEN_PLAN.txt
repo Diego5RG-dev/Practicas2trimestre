@@ -1,0 +1,239 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║   🎮 DAMIAN DICE - PLAN INTEGRACIÓN MONGODB                              ║
+║                                                                            ║
+║   📅 Fecha: 19 de Enero, 2026                                            ║
+║   ⏱️  Timeline: 10-14 días (6 fases)                                      ║
+║   📊 Tareas: 48 específicas con dependencias                              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 OBJETIVO PRINCIPAL                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ Implementar persistencia dual (SQLite + MongoDB mediante Realm):            │
+│                                                                              │
+│ • Mantener SQLite como fuente de verdad confiable (CRÍTICO)                │
+│ • Agregar MongoDB para sincronización cloud y multi-dispositivo            │
+│ • Fallback automático si MongoDB falla                                     │
+│ • Integrar Firebase Authentication                                         │
+│ • Zero downtime durante migración                                          │
+│ • Cero breaking changes en UI/UX                                           │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📋 FASES DE IMPLEMENTACIÓN                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FASE 1: Preparación Infraestructura (2 días)                              │
+│  ├─ Rama: feature/mongodb-setup                                            │
+│  ├─ Tareas: 8 específicas (Build, Gradle, Dependencias)                   │
+│  └─ Hito: ✅ Build sincronizado sin errores                                │
+│                                                                              │
+│  FASE 2: Modelos de Datos Realm (2 días)                                  │
+│  ├─ Rama: feature/mongodb-models                                           │
+│  ├─ Tareas: 14 específicas (GameSession, GameRound, Statistics)           │
+│  └─ Hito: ✅ Modelos compilando con anotaciones correctas                  │
+│                                                                              │
+│  FASE 3: Capa Abstracta de Datos (3 días)                                 │
+│  ├─ Rama: feature/mongodb-data-layer                                       │
+│  ├─ Tareas: 16 específicas (IDataController, ControllerMongoDB)           │
+│  └─ Hito: ✅ Controller funcional con queries Realm + Flow                │
+│                                                                              │
+│  FASE 4: Persistencia Dual (3 días)                                       │
+│  ├─ Rama: feature/mongodb-dual-persistence                                │
+│  ├─ Tareas: 15 específicas (Fallback, Retry, Sync Pending)               │
+│  └─ Hito: ✅ Dual persistence con resiliencia automática                   │
+│                                                                              │
+│  FASE 5: Firebase + ViewModel Integration (2-3 días)                      │
+│  ├─ Rama: feature/mongodb-viewmodel-integration                            │
+│  ├─ Tareas: 20 específicas (Auth, ViewModel, SyncWorker)                 │
+│  └─ Hito: ✅ App funcional guardando en ambos storages                    │
+│                                                                              │
+│  FASE 6: Testing, Seguridad, Rollback (2 días)                           │
+│  ├─ Rama: feature/mongodb-testing-security                                │
+│  ├─ Tareas: 16 específicas (Tests ≥80%, Rules, Rollback)                 │
+│  └─ Hito: ✅ Release branch ready con plan de contingencia                │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🏗️  ARQUITECTURA RESULTANTE                                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│   ┌─────────────────────────────┐                                          │
+│   │  UI Layer (Jetpack Compose) │                                          │
+│   └──────────────┬──────────────┘                                          │
+│                  │                                                          │
+│   ┌──────────────▼──────────────┐                                          │
+│   │    MyViewModel (MVVM)       │                                          │
+│   └──────────────┬──────────────┘                                          │
+│                  │                                                          │
+│   ┌──────────────▼──────────────┐                                          │
+│   │ ControllerDualPersistence   │◄──── Orquesta ambas fuentes             │
+│   └──┬──────────────────────────┘                                          │
+│      │                                                                      │
+│      ├──────────────┬─────────────────┐                                    │
+│      │              │                 │                                    │
+│   ┌──▼────┐   ┌────▼────┐     ┌──────▼───┐                                │
+│   │SQLite │   │Realm DB │     │Firebase  │                                │
+│   │(Local)│   │ (Local) │     │  Auth    │                                │
+│   └─────┬─┘   └─────┬───┘     └──────────┘                                │
+│         │           │                                                      │
+│         └─────┬─────┘                                                      │
+│               │                                                            │
+│         ┌─────▼──────────┐                                                │
+│         │   MongoDB      │                                                │
+│         │   (Firestore)  │                                                │
+│         └────────────────┘                                                │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ✅ CARACTERÍSTICAS PRINCIPALES                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ✓ Persistencia Dual          → Ambos storages siempre sincronizados       │
+│ ✓ Fallback Automático        → Si MongoDB falla, continúa con SQLite     │
+│ ✓ Sincronización Periódica   → WorkManager cada 15 minutos               │
+│ ✓ Firebase Auth              → Usuarios identificados en cloud            │
+│ ✓ Zero Downtime              → Migración sin impacto en usuarios          │
+│ ✓ Responsive UI              → Flow observables para actualizaciones      │
+│ ✓ Logging Comprehensivo      → DEBUG, WARNING, ERROR para troubleshooting│
+│ ✓ Testing ≥80%               → Cobertura completa de código               │
+│ ✓ Security Rules             → Firestore Rules configuradas               │
+│ ✓ Rollback Plan              → Procedure clara de contingencia            │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📊 DEPENDENCIAS Y TIMELINE                                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  SEMANA 1                                                                   │
+│  ├─ Días 1-2:   FASE 1 ────────────────────────────────────────────────    │
+│  ├─ Días 3-4:   FASE 2 ──────────────────────┐                            │
+│  │              (Requiere Fase 1)            │                            │
+│  └─ Días 5-7:   FASE 3 ──────────────────────┤                            │
+│                 (Requiere Fase 2)            │                            │
+│                                              │                            │
+│  SEMANA 2                                    │                            │
+│  ├─ Días 8-10:  FASE 4 ──────────────────────┤                            │
+│  │              (Requiere Fase 3)            │                            │
+│  ├─ Días 11-13: FASE 5 ──────────────────────┤                            │
+│  │              (Requiere Fase 4)            │                            │
+│  └─ Día 14:     FASE 6 ──────────────────────┘                            │
+│                 (Requiere Fase 5)                                          │
+│                                                                              │
+│  Paralelización posible: FASE 1-2 simultáneamente en diferentes personas  │
+│                          FASE 3-4 simultáneamente después                 │
+│                          FASE 5-6 después de FASE 4                       │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTACIÓN ENTREGADA                                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  README.md (24.9 KB)                                                       │
+│  └─ Plan completo con arquitectura, requisitos, instalación               │
+│                                                                              │
+│  PLAN_MONGODB_DETALLADO.md (29.2 KB)                                      │
+│  └─ Desglose fase por fase con código específico y tareas                 │
+│                                                                              │
+│  QUICK_REFERENCE_MONGODB.md (10.3 KB)                                     │
+│  └─ Guía de bolsillo: snippets, comandos, troubleshooting                 │
+│                                                                              │
+│  TRACKING_MONGODB.md (completo)                                            │
+│  └─ 48 tareas específicas por fase con estado                             │
+│                                                                              │
+│  INDEX.md (completo)                                                       │
+│  └─ Índice de navegación y guías de uso por rol                           │
+│                                                                              │
+│  RESUMEN_PLAN.txt (este archivo)                                          │
+│  └─ Visión general ejecutiva                                              │
+│                                                                              │
+│  Total: ~20,000 palabras de documentación                                  │
+│  Total: ~100+ snippets de código                                           │
+│  Total: 48 tareas específicas con dependencias                             │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 PARA EMPEZAR AHORA                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1️⃣  Lee el INDEX.md para entender la estructura de documentación         │
+│  2️⃣  Lee el README.md completo para visión general                        │
+│  3️⃣  Si eres developer, lee QUICK_REFERENCE_MONGODB.md                    │
+│  4️⃣  Elige tu fase y consulta PLAN_MONGODB_DETALLADO.md                   │
+│  5️⃣  Usa TRACKING_MONGODB.md para marcar tareas completadas               │
+│  6️⃣  Sigue convención de commits de QUICK_REFERENCE_MONGODB.md            │
+│  7️⃣  Si tienes problemas, ve a QUICK_REFERENCE_MONGODB.md sección        │
+│      "Troubleshooting Rápido"                                              │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 CRITERIOS DE ÉXITO (DEFINICIÓN DE LISTO)                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  TÉCNICO:                                                                   │
+│  ✓ App compila sin errores o warnings                                      │
+│  ✓ Todos los tests pasan (cobertura ≥ 80%)                                 │
+│  ✓ Juego funciona exactamente igual que antes                              │
+│  ✓ Récords se guardan en SQLite Y MongoDB                                  │
+│  ✓ Sincronización periódica funciona (WorkManager)                         │
+│  ✓ Fallback a SQLite cuando MongoDB falla                                  │
+│  ✓ Firebase Auth inicializa correctamente                                  │
+│  ✓ No hay memory leaks (Realm monitored)                                   │
+│                                                                              │
+│  PERFORMANCE:                                                               │
+│  ✓ Startup time ≤ 3 segundos                                               │
+│  ✓ Save game session ≤ 500ms                                               │
+│  ✓ Query high score ≤ 100ms                                                │
+│  ✓ Memory usage ≤ 200MB                                                    │
+│  ✓ Battery consumption normal (sin cambios perceptibles)                   │
+│                                                                              │
+│  SEGURIDAD:                                                                 │
+│  ✓ Firestore Rules en lugar y funcionando                                  │
+│  ✓ No hay datos sensibles en logs                                          │
+│  ✓ No hay hardcoded credentials                                            │
+│  ✓ Firebase Auth segura (Auth anónima + UID)                               │
+│                                                                              │
+│  DOCUMENTACIÓN:                                                             │
+│  ✓ Código comentado (funciones complejas)                                  │
+│  ✓ Commits descriptivos siguiendo convención                               │
+│  ✓ README actualizado con MongoDB info                                     │
+│  ✓ Plan de rollback documentado y testeado                                 │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚠️  RIESGOS Y MITIGACIÓN                                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  RIESGO                          PROBABILIDAD    MITIGACIÓN                  │
+│  ──────────────────────────────────────────────────────────────────────    │
+│  MongoDB inicialización falla    MEDIA           Fallback automático        │
+│  Conflicto de datos              BAJA            Timestamp + versioning     │
+│  Memory leak en Realm            BAJA            Monitoring + tests         │
+│  Performance degradation         BAJA            Testing periódico          │
+│  Feature delay                   MEDIA           Fases secuenciales        │
+│  Breaking changes en SQL         MUY BAJA        Mantener estructura        │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📞 CONTACTO Y SOPORTE                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  POR FAVOR CONSULTAR:                                                       │
+│  • INDEX.md para navegación de documentación                               │
+│  • QUICK_REFERENCE_MONGODB.md para problemas comunes                       │
+│  • PLAN_MONGODB_DETALLADO.md para detalles técnicos                        │
+│  • TRACKING_MONGODB.md para estado del proyecto                            │
+│                                                                              │
+│  ESCALACIÓN:                                                                │
+│  • Problema técnico bloqueante → Tech Lead                                 │
+│  • Desvío de timeline → Project Manager                                    │
+│  • Bug en testing → QA Lead                                                │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+═════════════════════════════════════════════════════════════════════════════════
+  Última actualización: 19 de Enero, 2026
+  Versión: 2.0 - Plan Completo de MongoDB Integration
+  Estado: ✅ LISTO PARA IMPLEMENTACIÓN
+═════════════════════════════════════════════════════════════════════════════════
